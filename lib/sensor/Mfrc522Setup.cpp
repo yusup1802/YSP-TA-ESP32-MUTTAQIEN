@@ -11,25 +11,7 @@ void SetupMfrc522() {
 }
 
 bool CheckMfrc522() {
-  // Serial.println(F("*****************************"));
-  // Serial.println(F("MFRC522 Digital self test"));
-  // Serial.println(F("*****************************"));
-  // mfrc522.PCD_DumpVersionToSerial();
-  // Serial.println(F("-----------------------------"));
-  // Serial.println(F("Only known versions supported"));
-  // Serial.println(F("-----------------------------"));
-  // Serial.println(F("Performing test..."));
-  bool result = mfrc522.PCD_PerformSelfTest(); // perform the test
-  // Serial.println(F("-----------------------------"));
-  // Serial.print(F("Result: "));
-  if (result){
-		// Serial.println(F("OK"));
-		 return true;
-	}
-  else{
-    // Serial.println(F("DEFECT or UNKNOWN"));
-		 return false;
-	}
+   return mfrc522.PCD_PerformSelfTest();
 }
 
 void showRFID()
@@ -39,7 +21,7 @@ void showRFID()
   lcd.setCursor(0, 0);
   lcd.print("RFID ID: ");
   lcd.print(storedRFID);
-  delay(2000); // Tunggu 2 detik untuk menampilkan RFID ID sebelum menampilkan sensor
+  delay(2000);
 }
 
 String detectAndSaveRFID() {
@@ -123,7 +105,7 @@ String detectAndSaveRFID() {
 		lcd.print("Server Offline!");
 		lcd.setCursor(0, 1);
 		lcd.print("Coba lagi...");
-		delay(5000); // tampilkan pesan selama 5 detik
+		delay(5000);
 		homeLcd();
     Serial.println(http.errorToString(httpResponseCode).c_str());
   }

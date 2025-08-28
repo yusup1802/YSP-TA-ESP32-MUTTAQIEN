@@ -7,23 +7,12 @@
 void setup() {
 	Serial.begin(115200);
   Serial.println("Start setup");
-  Serial.println("1. setupButtons()");
-  setupButtons();
-  
-  Serial.println("2. connectWifi()");
-  
-  SetupMfrc522();
-  
-  Serial.println("4. CheckMfrc522()");
+  setupButtons();  
+  SetupMfrc522();  
   CheckMfrc522();
-  
-  Serial.println("5. setupLCD()");
   setupLCD();
-  connectWifi("Bheka funk", "FunkFunk");
-
-  Serial.println("6. homeLcd()");
+  connectWifi("xxxxxxx", "xxxxxxxx");
   homeLcd();
-
   Serial.println("Setup done!");
 }
 

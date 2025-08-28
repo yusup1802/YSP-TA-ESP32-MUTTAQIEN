@@ -87,7 +87,6 @@ void navigateAndExecuteMenuAction()
 	Serial.print("Menjalankan aksi submenu: ");
 	Serial.println(action);
 
-	// Tambahkan aksi sesuai kebutuhan kamu di sini
 	if (strcmp(action, "Scan Kehadiran") == 0)
 	{
 		Serial.println("Memulai pemindaian RFiD...");
@@ -156,8 +155,6 @@ void navigateAndExecuteMenuAction()
 				lcd.print("Jam hadir dicatat");
 			}
 			delay(4000);
-			// loadCurrentMenu();
-			// updateDisplay(doc, page, selectedIndex, itemsPerPage);
 			lcd.clear();
 			lcd.setCursor(6, 1);
 			lcd.print("Silahkan");
@@ -176,8 +173,6 @@ void navigateAndExecuteMenuAction()
 			lcd.print("respon: ");
 			lcd.print(httpResponseCode);
 			delay(3000);
-			// loadCurrentMenu();
-			// updateDisplay(doc, page, selectedIndex, itemsPerPage);
 			lcd.clear();
 			lcd.setCursor(6, 1);
 			lcd.print("Silahkan");
