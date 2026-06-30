@@ -29,6 +29,8 @@ void homeLcd()
 	lcd.print("Selamat datang");
 	lcd.setCursor(1, 1);
 	lcd.print("Silahkan scan RFID");
+	lcd.setCursor(6, 2);
+	lcd.print("Guru Dulu");
 	lcd.setCursor(2, 3);
 	lcd.print("--Terima kasih--");
 }
@@ -165,13 +167,10 @@ void navigateAndExecuteMenuAction()
 		else
 		{
 			lcd.clear();
-			lcd.setCursor(3, 0);
+			lcd.setCursor(3, 1);
 			lcd.print("Gagal mengisi");
-			lcd.setCursor(2, 1);
+			lcd.setCursor(2, 2);
 			lcd.print("Absen kehadiran");
-			lcd.setCursor(5, 2);
-			lcd.print("respon: ");
-			lcd.print(httpResponseCode);
 			delay(3000);
 			lcd.clear();
 			lcd.setCursor(6, 1);
@@ -183,7 +182,7 @@ void navigateAndExecuteMenuAction()
 	}
 	else if (strcmp(action, "Scan Kartu") == 0)
 	{
-		Serial.println("Scan Tambah User");
+		Serial.println("Scan Kartu");
 		lcd.clear();
 		lcd.setCursor(0, 0);
 		lcd.print("Scan Kartu");

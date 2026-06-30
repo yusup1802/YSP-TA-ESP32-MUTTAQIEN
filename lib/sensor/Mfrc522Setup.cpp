@@ -33,6 +33,8 @@ String detectAndSaveRFID() {
     rfidID += String(mfrc522.uid.uidByte[i], HEX);
   }
 
+  Serial.print("RFID Terbaca: ");
+Serial.println(rfidID);
   mfrc522.PICC_HaltA();
   mfrc522.PCD_StopCrypto1();
 

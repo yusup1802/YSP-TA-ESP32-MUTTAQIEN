@@ -5,7 +5,7 @@
 #include <HTTPClient.h>
 
 extern HTTPClient http;
-extern const int prevMenu;
+// extern const int prevMenu;
 extern const int downIndex;
 extern const int upIndex;
 extern const int nextMenu;

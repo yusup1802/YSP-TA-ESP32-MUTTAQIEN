@@ -2,7 +2,7 @@
 #include "Lcd/LcdDisplayI2c.h"
 
 WiFiClient espClient;
-const String endpointBackend = "http://xxx.xxx.xxx.x:3000";
+const String endpointBackend = "http://192.168.100.9:3000";
 
 void connectWifi(const char *ssid, const char *password) {
   WiFi.mode(WIFI_STA);

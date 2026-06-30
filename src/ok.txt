@@ -1,0 +1,118 @@
+
+#include <Arduino.h>
+#include <Config.h>
+#include <Sensor.h>
+#include <Json.h>
+#include <Lcd/LcdDisplayI2c.h>
+
+const char *serverUrl = "http://192.168.100.9:3000/rfid-reader";
+unsigned long lastPoll = 0;
+const unsigned long pollInterval = 5000;
+
+enum AccessStatus { IDLE, FREE_ACCESS, TEACHER_VERIFY, ACCESS_DENIED };
+AccessStatus status = FREE_ACCESS;
+AccessStatus lastStatus = IDLE;
+
+void pollServer();
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Start setup");
+  setupButtons();
+  SetupMfrc522();
+  CheckMfrc522();
+  setupLCD();
+  connectWifi("Bheka funk", "FunkFunk");
+  Serial.println("Setup done!");
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  if (now - lastPoll >= pollInterval) {
+    lastPoll = now;
+    pollServer();
+  }
+
+  bool error = CheckMfrc522();
+  digitalWrite(ledBuildInEsp32, error ? LOW : HIGH);
+
+  if (status != lastStatus) {
+    switch (status) {
+      case FREE_ACCESS:
+        lcd.clear();
+        lcd.setCursor(0, 1);
+        lcd.print("Akses dibuka");
+        break;
+      case TEACHER_VERIFY:
+        lcd.clear();
+        lcd.setCursor(0, 1);
+        lcd.print("Verifikasi Guru");
+        break;
+      case ACCESS_DENIED:
+        lcd.clear();
+        lcd.setCursor(0, 1);
+        lcd.print("Akses ditolak");
+        break;
+      case IDLE:
+        homeLcd();
+        break;
+    }
+    lastStatus = status; // update terakhir
+  }
+
+  if (rfidRead) {
+    if (digitalRead(downIndex) == HIGH) {
+      nextItem();
+      delay(200);
+    }
+    if (digitalRead(upIndex) == HIGH) {
+      prevItem();
+      delay(200);
+    }
+    if (digitalRead(nextMenu) == HIGH) {
+      navigateAndExecuteMenuAction();
+      delay(300);
+    }
+    if (digitalRead(prevMenu) == HIGH) {
+      currentMenu = "main";
+      selectedIndex = 0;
+      page = 0;
+      loadCurrentMenu();
+      updateDisplay(doc, page, selectedIndex, itemsPerPage);
+    }
+  }
+}
+
+void pollServer() {
+  if (WiFi.status() == WL_CONNECTED) {
+    HTTPClient http;
+    http.begin(serverUrl);
+    int httpResponseCode = http.GET();
+
+    if (httpResponseCode == 200) {
+      String payload = http.getString();
+      Serial.print("Response: ");
+      Serial.println(payload);
+
+      if (payload == "FREE_ACCESS") {
+        status = FREE_ACCESS;
+      } else if (payload == "TEACHER_VERIFY") {
+        status = TEACHER_VERIFY;
+      } else if (payload == "ACCESS_DENIED") {
+        status = ACCESS_DENIED;
+      } else {
+        Serial.println("⚠️ Status tidak dikenali");
+      }
+    } else {
+      Serial.print("Error code: ");
+      Serial.println(httpResponseCode);
+    }
+    http.end();
+  } else {
+    Serial.println("WiFi Disconnected");
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("WiFi putus!");
+  }
+}
